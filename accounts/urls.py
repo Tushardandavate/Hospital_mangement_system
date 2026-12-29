@@ -7,7 +7,12 @@ from .views import (
     TestAuthView,
     AdminDashboardView,
     DoctorDashboardView,
-    PatientDashboardView
+    PatientDashboardView,
+    ProfileView,
+    ProfileUpdateView,
+    LogoutView,
+
+
 )
 
 from rest_framework_simplejwt.views import (
@@ -30,5 +35,9 @@ urlpatterns = [
     path('doctor-dashboard/', DoctorDashboardView.as_view()),
 
     path('patient-dashboard/', PatientDashboardView.as_view()),
+
+    path('profile/', ProfileView.as_view(), name='profile'),
+    path('profile/update/',ProfileUpdateView.as_view(),name='profile_update'),
+    path('logout/', LogoutView.as_view(), name='logout'),
 
 ]
